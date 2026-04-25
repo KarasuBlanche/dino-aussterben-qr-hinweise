@@ -1,0 +1,272 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Fall C: Fleischfresser verlieren Beute</title>
+  <style>
+    :root {
+      --seite: #f8fafc;
+      --karte: #ffffff;
+      --text: #172033;
+      --leise: #5e6878;
+      --akzent: #46576d;
+      --akzent-hell: #dfe8f0;
+      --linie: rgba(70, 87, 109, 0.18);
+      --schatten: 0 24px 70px rgba(29, 36, 50, 0.14);
+      --radius: 26px;
+      --abstand: clamp(14px, 3vw, 28px);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html,
+    body {
+      min-height: 100%;
+      margin: 0;
+    }
+
+    body {
+      overflow-x: hidden;
+      background:
+        radial-gradient(circle at 18% 0%, rgba(223, 232, 240, 0.62), transparent 34rem),
+        linear-gradient(180deg, #ffffff 0%, var(--seite) 100%);
+      color: var(--text);
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      padding: clamp(12px, 4vw, 36px);
+      display: flex;
+      justify-content: center;
+    }
+
+    .seite {
+      width: min(100%, 960px);
+      display: grid;
+      gap: var(--abstand);
+    }
+
+    header {
+      text-align: center;
+      padding-top: clamp(8px, 2vw, 18px);
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(1.75rem, 7vw, 3.75rem);
+      line-height: 1.02;
+      letter-spacing: 0;
+    }
+
+    .szene-karte,
+    .karte {
+      background: var(--karte);
+      border: 1px solid var(--linie);
+      border-radius: var(--radius);
+      box-shadow: var(--schatten);
+    }
+
+    .szene-karte {
+      padding: clamp(10px, 2.7vw, 18px);
+      perspective: 1100px;
+    }
+
+    .szene {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      overflow: hidden;
+      border-radius: calc(var(--radius) - 8px);
+      background: #66717a;
+      transform: rotateX(0.8deg);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.68),
+        inset 0 -42px 84px rgba(14, 18, 25, 0.4);
+      isolation: isolate;
+    }
+
+    .szene img {
+      width: 100%;
+      height: 100%;
+      display: block;
+      object-fit: cover;
+    }
+
+    .szene::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(circle at 70% 20%, rgba(255, 255, 255, 0.16), transparent 32%),
+        linear-gradient(180deg, rgba(255, 255, 255, 0.03), rgba(16, 20, 28, 0.18));
+      pointer-events: none;
+    }
+
+    .karte {
+      padding: clamp(16px, 4vw, 28px);
+    }
+
+    .hinweis {
+      margin: 0;
+      font-size: clamp(1.08rem, 3.4vw, 1.48rem);
+      line-height: 1.45;
+      font-weight: 760;
+    }
+
+    .label {
+      margin: 0 0 8px;
+      color: var(--akzent);
+      font-size: clamp(0.75rem, 1.8vw, 0.84rem);
+      font-weight: 850;
+      letter-spacing: 0.11em;
+      text-transform: uppercase;
+    }
+
+    .text {
+      margin: 0;
+      color: var(--leise);
+      font-size: clamp(1rem, 2.8vw, 1.17rem);
+      line-height: 1.58;
+    }
+
+    .info {
+      background: linear-gradient(135deg, rgba(223, 232, 240, 0.72), #ffffff 72%);
+    }
+
+    .denkfrage {
+      background: linear-gradient(135deg, #ffffff, #f1f5f8);
+      border-color: rgba(70, 87, 109, 0.3);
+    }
+
+    .antwort {
+      margin-top: 16px;
+      padding-top: 16px;
+      border-top: 1px solid var(--linie);
+    }
+
+    .antwort summary {
+      min-height: 50px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 0 18px;
+      border-radius: 16px;
+      background: var(--akzent);
+      color: #ffffff;
+      cursor: pointer;
+      font-size: clamp(0.98rem, 2.8vw, 1.08rem);
+      font-weight: 820;
+      list-style: none;
+      box-shadow: 0 14px 28px rgba(29, 36, 50, 0.18);
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .antwort summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .antwort summary::after {
+      content: "+";
+      flex: 0 0 auto;
+      font-size: 1.35rem;
+      line-height: 1;
+    }
+
+    .antwort[open] summary::after {
+      content: "-";
+    }
+
+    .antwort summary:focus-visible {
+      outline: 3px solid var(--linie);
+      outline-offset: 3px;
+    }
+
+    .antworttext {
+      margin: 14px 0 0;
+      padding: 14px 16px;
+      border: 1px solid var(--linie);
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.82);
+      color: var(--text);
+      font-size: clamp(1rem, 2.8vw, 1.12rem);
+      line-height: 1.55;
+    }
+
+    @media (max-width: 560px) {
+      body {
+        padding: 12px;
+      }
+
+      h1 {
+        font-size: clamp(1.55rem, 10vw, 2.35rem);
+        line-height: 1.08;
+      }
+
+      .szene {
+        aspect-ratio: 4 / 3;
+      }
+
+      .karte {
+        padding: 16px;
+      }
+
+      .szene-karte,
+      .karte {
+        border-radius: 22px;
+      }
+    }
+
+    @media (orientation: landscape) and (max-height: 540px) {
+      body {
+        padding: 10px;
+      }
+
+      .seite {
+        width: min(100%, 1120px);
+        grid-template-columns: 1.15fr 0.85fr;
+        align-items: start;
+      }
+
+      header {
+        grid-column: 1 / -1;
+      }
+
+      .szene-karte {
+        grid-row: span 3;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="seite" aria-label="Hinweisseite Fall C">
+    <header>
+      <h1>Fall C: Fleischfresser verlieren Beute</h1>
+    </header>
+
+    <section class="szene-karte" aria-label="Bildszene mit Fleischfresser in leerer Landschaft">
+      <div class="szene">
+        <img src="assets/fall-c-fleischfresser.png" alt="Fleischfressender Dinosaurier in leerer Landschaft mit Spuren, aber ohne Beutetiere" />
+      </div>
+    </section>
+
+    <section class="karte">
+      <p class="hinweis">Auch fleischfressende Dinosaurier fanden immer weniger Beute.</p>
+    </section>
+
+    <section class="karte info">
+      <p class="label">Infokarte</p>
+      <p class="text">Fleischfresser sind indirekt von Pflanzen abhängig, weil ihre Beutetiere häufig Pflanzenfresser sind.</p>
+    </section>
+
+    <section class="karte denkfrage">
+      <p class="label">Denkfrage</p>
+      <p class="text">Überlege: Warum können Fleischfresser betroffen sein, obwohl sie keine Pflanzen fressen?</p>
+      <details class="antwort">
+        <summary>Antwort einblenden</summary>
+        <p class="antworttext">Wenn Pflanzenfresser weniger Nahrung finden, werden auch sie seltener. Dadurch fehlt Fleischfressern die Beute.</p>
+      </details>
+    </section>
+  </main>
+</body>
+</html>

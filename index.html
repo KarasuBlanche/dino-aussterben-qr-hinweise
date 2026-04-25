@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>QR-Hinweise zum Aussterben der Dinosaurier</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #172033;
+      --muted: #5f6b7d;
+      --accent: #46576d;
+      --line: rgba(70, 87, 109, 0.18);
+      --shadow: 0 22px 60px rgba(29, 36, 50, 0.12);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      background: linear-gradient(180deg, #ffffff, var(--bg));
+      color: var(--text);
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      padding: clamp(14px, 4vw, 36px);
+    }
+
+    main {
+      width: min(100%, 820px);
+      display: grid;
+      gap: clamp(14px, 3vw, 24px);
+    }
+
+    header,
+    .karte {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      box-shadow: var(--shadow);
+      padding: clamp(18px, 4vw, 30px);
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(1.7rem, 7vw, 3rem);
+      line-height: 1.08;
+    }
+
+    p {
+      margin: 10px 0 0;
+      color: var(--muted);
+      font-size: clamp(1rem, 2.8vw, 1.16rem);
+      line-height: 1.55;
+    }
+
+    nav {
+      display: grid;
+      gap: 12px;
+    }
+
+    a {
+      min-height: 56px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 14px 18px;
+      border-radius: 18px;
+      border: 1px solid var(--line);
+      background: #ffffff;
+      color: var(--text);
+      text-decoration: none;
+      font-size: clamp(1rem, 3vw, 1.15rem);
+      font-weight: 780;
+      box-shadow: 0 12px 28px rgba(29, 36, 50, 0.08);
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    a::after {
+      content: ">";
+      color: var(--accent);
+      font-weight: 900;
+    }
+
+    a:focus-visible {
+      outline: 3px solid var(--line);
+      outline-offset: 3px;
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>QR-Hinweise zum Aussterben der Dinosaurier</h1>
+      <p>Wähle eine Hinweiskarte aus.</p>
+    </header>
+
+    <section class="karte" aria-label="Hinweiskarten">
+      <nav>
+        <a href="fall-a-pflanzen.html">Fall A: Abgestorbene Pflanzen</a>
+        <a href="fall-b-meteorit.html">Fall B: Meteoriteneinschlag</a>
+        <a href="fall-c-fleischfresser.html">Fall C: Fleischfresser verlieren Beute</a>
+        <a href="fall-d-sonnenlicht.html">Fall D: Weniger Sonnenlicht</a>
+        <a href="fall-e-staub.html">Fall E: Staub in der Atmosphäre</a>
+        <a href="fall-f-pflanzenfresser.html">Fall F: Pflanzenfresser verlieren Nahrung</a>
+      </nav>
+    </section>
+  </main>
+</body>
+</html>
